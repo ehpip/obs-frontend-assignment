@@ -29,3 +29,7 @@ const page = () => {
 };
 
 export default page;
+
+// Static export needs the ids up front: the user API has 10 users.
+export const generateStaticParams = () =>
+  Array.from({ length: 10 }, (_, i) => ({ id: String(i + 1) }));
